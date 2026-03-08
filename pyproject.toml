@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imgseo"
+version = "1.0.0"
+description = "Image SEO optimizer — resize, compress, and embed metadata without stripping it"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "Pillow>=10.0.0",
+    "click>=8.0.0",
+    "openpyxl>=3.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["imgseo*"]
+
+[project.scripts]
+imgseo = "imgseo.cli:main"
