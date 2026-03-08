@@ -30,7 +30,10 @@ def load_excel(excel_path: Path) -> List[Dict[str, Any]]:
     except Exception as exc:
         raise ValueError(f"Cannot open Excel file: {exc}") from exc
 
-    ws = wb.active
+    if "Batch" in wb.sheetnames:
+        ws = wb["Batch"]
+    else:
+        ws = wb.active
     row_iter = ws.iter_rows(values_only=True)
 
     header_row = next(row_iter, None)
